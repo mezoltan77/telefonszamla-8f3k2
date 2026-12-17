@@ -58,8 +58,8 @@ Y[ev].map(d=>"<tr><td>"+d[0]+"</td>"+d.slice(2,8).map(v=>"<td>"+(v===null?"–":
 document.getElementById("evcim").textContent=ev+" – éves összesítő";}
 evsel.onchange=()=>{ev=evsel.value;months();show()};
 hosel.onchange=()=>{i=+hosel.value;show()};
-document.getElementById("prev").onclick=()=>{if(i>0)i--;show()};
-document.getElementById("next").onclick=()=>{if(i<11)i++;show()};
+document.getElementById("prev").onclick=()=>{if(i>0)i--;else{const ys=Object.keys(Y).sort();const k=ys.indexOf(ev);if(k>0){ev=ys[k-1];evsel.value=ev;i=11;months()}}show()};
+document.getElementById("next").onclick=()=>{if(i<11)i++;else{const ys=Object.keys(Y).sort();const k=ys.indexOf(ev);if(k<ys.length-1){ev=ys[k+1];evsel.value=ev;i=0;months()}}show()};
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
 document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
 ["fo","ev"].forEach(v=>document.getElementById("v-"+v).style.display=v===t.dataset.t?"block":"none");});
