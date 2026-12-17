@@ -1,9 +1,69 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><title>Telefonszámla</title>
-<style>body{font-family:system-ui,sans-serif;margin:16px;background:#0b1020;color:#e8ecf5}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #334;padding:6px;text-align:right}th:first-child,td:first-child,td:nth-child(2){text-align:left}.wrap{overflow-x:auto}.bal{font-size:22px;margin:12px 0}h1{font-size:24px}</style></head><body>
-<h1>Telefonszámla – 2026</h1>
-<div class="bal">Andrásék egyenlege: <b>30.129 Ft</b> (pozitív = túlfizetés)</div>
-<p>Kiinduló egyenleg 2025 végén: 3.427 Ft. </p>
-<div class="wrap"><table><tr><th>Hónap</th><th>Számlaszám</th><th>Zoli-1</th><th>Zoli-2</th><th>András-1</th><th>András-2</th><th>András-3</th><th>András-4</th><th>Andrásék összesen</th><th>Egyenleg</th></tr><tr><td>2026. január</td><td>30107323316</td><td>4.255</td><td>4.255</td><td>4.255</td><td>4.839</td><td>4.255</td><td>3.018</td><td><b>16.367</b></td><td>27.060</td></tr><tr><td>2026. február</td><td>30109073435</td><td>4.255</td><td>4.255</td><td>4.255</td><td>4.672</td><td>4.274</td><td>2.780</td><td><b>15.981</b></td><td>11.080</td></tr><tr><td>2026. március</td><td>30110641270</td><td>4.255</td><td>4.255</td><td>4.255</td><td>4.955</td><td>4.255</td><td>2.780</td><td><b>16.245</b></td><td>-5.165</td></tr><tr><td>2026. április</td><td>30112344872</td><td>4.255</td><td>4.274</td><td>4.312</td><td>4.560</td><td>4.331</td><td>3.032</td><td><b>16.236</b></td><td>23.599</td></tr><tr><td>2026. május</td><td>30115611370</td><td>4.255</td><td>4.255</td><td>4.293</td><td>4.465</td><td>4.331</td><td>2.975</td><td><b>16.064</b></td><td>7.535</td></tr><tr><td>2026. június</td><td>30117767037</td><td>4.255</td><td>4.255</td><td>4.280</td><td>5.060</td><td>4.255</td><td>3.528</td><td><b>17.123</b></td><td>-9.587</td></tr><tr><td>2026. július</td><td>30119984870</td><td>4.255</td><td>4.255</td><td>4.274</td><td>4.522</td><td>4.255</td><td>2.818</td><td><b>15.869</b></td><td>19.544</td></tr><tr><td>2026. augusztus</td><td>30121554480</td><td>5.745</td><td>4.274</td><td>4.255</td><td>8.017</td><td>4.405</td><td>2.837</td><td><b>19.514</b></td><td>30</td></tr><tr><td>2026. szeptember</td><td>30123491968</td><td>4.518</td><td>4.537</td><td>4.575</td><td>5.473</td><td>4.518</td><td>3.172</td><td><b>17.737</b></td><td>-17.708</td></tr><tr><td>2026. október</td><td>30126270069</td><td>4.440</td><td>4.440</td><td>4.440</td><td>5.764</td><td>4.440</td><td>2.971</td><td><b>17.615</b></td><td>-35.322</td></tr><tr><td>2026. november</td><td>30128637728</td><td>4.440</td><td>4.440</td><td>4.807</td><td>5.710</td><td>4.440</td><td>3.086</td><td><b>18.043</b></td><td>46.635</td></tr><tr><td>2026. december</td><td>30130263291</td><td>4.440</td><td>7.030</td><td>4.445</td><td>4.554</td><td>4.440</td><td>3.066</td><td><b>16.506</b></td><td>30.129</td></tr></table></div>
-<h2>Befizetések</h2><table><tr><th>Dátum</th><th>Befizető</th><th>Összeg</th></tr><tr><td>2026.01.27.</td><td>András</td><td>40.000 Ft</td></tr><tr><td>2026.04.07.</td><td>András</td><td>45.000 Ft</td></tr><tr><td>2026.07.07.</td><td>András</td><td>45.000 Ft</td></tr><tr><td>2026.11.30.</td><td>András</td><td>100.000 Ft</td></tr></table>
-</body></html>
+<style>
+body{font-family:system-ui,sans-serif;margin:16px;background:#0b1020;color:#e8ecf5;max-width:760px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{flex:1;padding:10px;border-radius:8px;border:1px solid #334;background:#141b33;color:#e8ecf5;font-size:15px;cursor:pointer}
+.tab.on{background:#3b6fe0;color:#fff;font-weight:600}
+.sel{display:flex;gap:6px;align-items:center;margin-bottom:12px}
+.sel button{padding:8px 12px;border-radius:8px;border:1px solid #334;background:#141b33;color:#e8ecf5;font-size:16px;cursor:pointer}
+select{padding:8px;border-radius:8px;background:#141b33;color:#e8ecf5;border:1px solid #334;font-size:15px}
+.card{background:#141b33;border:1px solid #334;border-radius:12px;padding:16px}
+.cim{font-size:20px;font-weight:700}.szamla{color:#9aa7c7;font-size:13px;margin-bottom:10px}
+.head{color:#9aa7c7;font-size:12px;font-weight:600;margin:10px 0 2px}
+.row{display:flex;justify-content:space-between;padding:4px 0;font-size:16px}
+.sum{border-top:1px solid #334;margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #334;padding:6px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.wrap{overflow-x:auto}
+.neg{color:#ff7b7b}.pos{color:#7bd88a}
+</style></head><body>
+<h1 style="font-size:24px">Telefonszámla</h1>
+<div class="tabs">
+<button class="tab on" data-t="fo">Aktuális hónap</button>
+<button class="tab" data-t="ev">Éves összesítő</button>
+<button class="tab" data-t="bef">Befizetések</button>
+</div>
+<div id="v-fo">
+<div class="sel"><button id="prev">‹</button>
+<select id="evsel" style="flex:1"><option>2026</option></select>
+<select id="hosel" style="flex:2"></select>
+<button id="next">›</button></div>
+<div class="card"><div class="cim" id="cim"></div><div class="szamla" id="szamla"></div>
+<div id="sorok"></div>
+<div class="sum"><span>Andrásék összesen</span><b id="atotal"></b></div>
+<div class="sum" style="border:0;margin-top:2px;padding-top:2px"><span>Egyenleg (hó végén)</span><b id="bal"></b></div>
+</div></div>
+<div id="v-ev" style="display:none"><div class="wrap"><table id="evtab"></table></div>
+<p style="color:#9aa7c7;font-size:13px">Kiinduló egyenleg 2025 végén: 3.427 Ft. Pozitív egyenleg = túlfizetés.</p></div>
+<div id="v-bef" style="display:none"><table>
+<tr><th>Dátum</th><th>Befizető</th><th>Összeg</th></tr>
+<tr><td>2026.01.27.</td><td>András</td><td>40.000 Ft</td></tr>
+<tr><td>2026.04.07.</td><td>András</td><td>45.000 Ft</td></tr>
+<tr><td>2026.07.07.</td><td>András</td><td>45.000 Ft</td></tr>
+<tr><td>2026.11.30.</td><td>András</td><td>100.000 Ft</td></tr>
+</table></div>
+<script>
+const D=[["január", "30107323316", 4255, 4255, 4255, 4839, 4255, 3018, 16367, 27060], ["február", "30109073435", 4255, 4255, 4255, 4672, 4274, 2780, 15981, 11080], ["március", "30110641270", 4255, 4255, 4255, 4955, 4255, 2780, 16245, -5165], ["április", "30112344872", 4255, 4274, 4312, 4560, 4331, 3032, 16236, 23599], ["május", "30115611370", 4255, 4255, 4293, 4465, 4331, 2975, 16064, 7535], ["június", "30117767037", 4255, 4255, 4280, 5060, 4255, 3528, 17123, -9587], ["július", "30119984870", 4255, 4255, 4274, 4522, 4255, 2818, 15869, 19544], ["augusztus", "30121554480", 5745, 4274, 4255, 8017, 4405, 2837, 19514, 30], ["szeptember", "30123491968", 4518, 4537, 4575, 5473, 4518, 3172, 17737, -17708], ["október", "30126270069", 4440, 4440, 4440, 5764, 4440, 2971, 17615, -35322], ["november", "30128637728", 4440, 4440, 4807, 5710, 4440, 3086, 18043, 46635], ["december", "30130263291", 4440, 7030, 4445, 4554, 4440, 3066, 16506, 30129]];
+const L=["…870","…781","…872","…873","…021","…930"];
+const f=n=>n.toLocaleString("hu-HU")+" Ft";
+let i=D.length-1;const hosel=document.getElementById("hosel");
+D.forEach((d,k)=>{const o=document.createElement("option");o.value=k;o.textContent=d[0];hosel.appendChild(o)});
+function show(){hosel.value=i;const d=D[i];
+document.getElementById("cim").textContent="2026. "+d[0];
+document.getElementById("szamla").textContent="Számlaszám: "+d[1];
+const row=k=>'<div class="row"><span>'+L[k]+'</span><span>'+f(d[2+k])+'</span></div>';
+document.getElementById("sorok").innerHTML='<div class="head">Saját</div>'+row(0)+row(1)+'<div class="head">Andrásék</div>'+row(2)+row(3)+row(4)+row(5);
+document.getElementById("atotal").textContent=f(d[8]);
+const b=document.getElementById("bal");b.textContent=f(d[9]);b.className=d[9]>=0?"pos":"neg";}
+hosel.onchange=()=>{i=+hosel.value;show()};
+document.getElementById("prev").onclick=()=>{if(i>0)i--;show()};
+document.getElementById("next").onclick=()=>{if(i<D.length-1)i++;show()};
+document.getElementById("evtab").innerHTML="<tr>"+["Hónap",...L,"András össz.","Egyenleg"].map(h=>"<th>"+h+"</th>").join("")+"</tr>"+
+D.map(d=>"<tr><td>"+d[0]+"</td>"+d.slice(2,8).map(v=>"<td>"+v.toLocaleString("hu-HU")+"</td>").join("")+"<td><b>"+d[8].toLocaleString("hu-HU")+"</b></td><td class='"+(d[9]>=0?"pos":"neg")+"'>"+d[9].toLocaleString("hu-HU")+"</td></tr>").join("");
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
+["fo","ev","bef"].forEach(v=>document.getElementById("v-"+v).style.display=v===t.dataset.t?"block":"none");});
+show();
+</script></body></html>
