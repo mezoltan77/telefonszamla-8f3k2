@@ -65,4 +65,18 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
 document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
 ["fo","ev"].forEach(v=>document.getElementById("v-"+v).style.display=v===t.dataset.t?"block":"none");});
 evsel.value=ev;months();show();
-</script></body></html>
+</script><button id="shortcutBtn" style="width:100%;padding:10px;margin-top:14px;border-radius:8px;border:1px solid #334;background:#141b33;color:#e8ecf5;font-size:15px;cursor:pointer">Parancsikon felvétele telefonra</button>
+<div id="shortcutHelp" style="display:none;background:#141b33;border:1px solid #334;border-radius:12px;padding:14px;margin-top:8px;line-height:1.6">
+<b>Android (Chrome):</b><br>
+1. Nyisd meg ezt az oldalt Chrome-ban.<br>
+2. Koppints a ⋮ menüre.<br>
+3. Válaszd az „Alkalmazás telepítése” lehetőséget. Ha nincs ilyen, a „Hozzáadás a kezdőképernyőhöz” pontot.<br>
+4. A kezdőképernyőn megjelenik a „Telefonszámla” ikon, onnan egy koppintással nyílik.<br><br>
+<b>iPhone (Safari):</b><br>
+1. Nyisd meg ezt az oldalt Safariban.<br>
+2. Koppints a Megosztás gombra.<br>
+3. Válaszd a „Hozzáadás a Főképernyőhöz” lehetőséget.<br>
+4. A Főképernyőn megjelenik a „Telefonszámla” ikon.
+</div>
+<script>document.getElementById("shortcutBtn").onclick=()=>{const h=document.getElementById("shortcutHelp");h.style.display=h.style.display==="none"?"block":"none"};</script>
+</body></html>
