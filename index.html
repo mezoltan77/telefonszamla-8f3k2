@@ -23,7 +23,6 @@ th:first-child,td:first-child{text-align:left}
 <div class="tabs">
 <button class="tab on" data-t="fo">Aktuális hónap</button>
 <button class="tab" data-t="ev">Éves összesítő</button>
-<button class="tab" data-t="bef">Befizetések</button>
 </div>
 <div id="v-fo">
 <div class="sel"><button id="prev">‹</button>
@@ -33,19 +32,14 @@ th:first-child,td:first-child{text-align:left}
 <div class="card"><div class="cim" id="cim"></div><div class="szamla" id="szamla"></div>
 <div id="sorok"></div>
 <div class="sum"><span>Andrásék összesen</span><b id="atotal"></b></div>
+<div class="sum" style="border:0;margin-top:2px;padding-top:2px"><span>Befizetés ebben a hónapban</span><b id="pay"></b></div>
 <div class="sum" style="border:0;margin-top:2px;padding-top:2px"><span>Egyenleg (hó végén)</span><b id="bal"></b></div>
 </div></div>
 <div id="v-ev" style="display:none"><div class="wrap"><table id="evtab"></table></div>
 <p style="color:#9aa7c7;font-size:13px">Kiinduló egyenleg 2025 végén: 3.427 Ft. Pozitív egyenleg = túlfizetés.</p></div>
-<div id="v-bef" style="display:none"><table>
-<tr><th>Dátum</th><th>Befizető</th><th>Összeg</th></tr>
-<tr><td>2026.01.27.</td><td>András</td><td>40.000 Ft</td></tr>
-<tr><td>2026.04.07.</td><td>András</td><td>45.000 Ft</td></tr>
-<tr><td>2026.07.07.</td><td>András</td><td>45.000 Ft</td></tr>
-<tr><td>2026.11.30.</td><td>András</td><td>100.000 Ft</td></tr>
-</table></div>
 <script>
 const D=[["január", "30107323316", 4255, 4255, 4255, 4839, 4255, 3018, 16367, 27060], ["február", "30109073435", 4255, 4255, 4255, 4672, 4274, 2780, 15981, 11080], ["március", "30110641270", 4255, 4255, 4255, 4955, 4255, 2780, 16245, -5165], ["április", "30112344872", 4255, 4274, 4312, 4560, 4331, 3032, 16236, 23599], ["május", "30115611370", 4255, 4255, 4293, 4465, 4331, 2975, 16064, 7535], ["június", "30117767037", 4255, 4255, 4280, 5060, 4255, 3528, 17123, -9587], ["július", "30119984870", 4255, 4255, 4274, 4522, 4255, 2818, 15869, 19544], ["augusztus", "30121554480", 5745, 4274, 4255, 8017, 4405, 2837, 19514, 30], ["szeptember", "30123491968", 4518, 4537, 4575, 5473, 4518, 3172, 17737, -17708], ["október", "30126270069", 4440, 4440, 4440, 5764, 4440, 2971, 17615, -35322], ["november", "30128637728", 4440, 4440, 4807, 5710, 4440, 3086, 18043, 46635], ["december", "30130263291", 4440, 7030, 4445, 4554, 4440, 3066, 16506, 30129]];
+const P=[40000,0,0,45000,0,0,45000,0,0,0,100000,0];
 const L=["…870","…781","…872","…873","…021","…930"];
 const f=n=>n.toLocaleString("hu-HU")+" Ft";
 let i=D.length-1;const hosel=document.getElementById("hosel");
@@ -56,14 +50,15 @@ document.getElementById("szamla").textContent="Számlaszám: "+d[1];
 const row=k=>'<div class="row"><span>'+L[k]+'</span><span>'+f(d[2+k])+'</span></div>';
 document.getElementById("sorok").innerHTML='<div class="head">Saját</div>'+row(0)+row(1)+'<div class="head">Andrásék</div>'+row(2)+row(3)+row(4)+row(5);
 document.getElementById("atotal").textContent=f(d[8]);
+document.getElementById("pay").textContent=f(P[i]);
 const b=document.getElementById("bal");b.textContent=f(d[9]);b.className=d[9]>=0?"pos":"neg";}
 hosel.onchange=()=>{i=+hosel.value;show()};
 document.getElementById("prev").onclick=()=>{if(i>0)i--;show()};
 document.getElementById("next").onclick=()=>{if(i<D.length-1)i++;show()};
-document.getElementById("evtab").innerHTML="<tr>"+["Hónap",...L,"András össz.","Egyenleg"].map(h=>"<th>"+h+"</th>").join("")+"</tr>"+
-D.map(d=>"<tr><td>"+d[0]+"</td>"+d.slice(2,8).map(v=>"<td>"+v.toLocaleString("hu-HU")+"</td>").join("")+"<td><b>"+d[8].toLocaleString("hu-HU")+"</b></td><td class='"+(d[9]>=0?"pos":"neg")+"'>"+d[9].toLocaleString("hu-HU")+"</td></tr>").join("");
+document.getElementById("evtab").innerHTML="<tr>"+["Hónap",...L,"András össz.","Befizetés","Egyenleg"].map(h=>"<th>"+h+"</th>").join("")+"</tr>"+
+D.map((d,k)=>"<tr><td>"+d[0]+"</td>"+d.slice(2,8).map(v=>"<td>"+v.toLocaleString("hu-HU")+"</td>").join("")+"<td><b>"+d[8].toLocaleString("hu-HU")+"</b></td><td class='"+(d[9]>=0?"pos":"neg")+"'>"+d[9].toLocaleString("hu-HU")+"</td></tr>").join("");
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
 document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));t.classList.add("on");
-["fo","ev","bef"].forEach(v=>document.getElementById("v-"+v).style.display=v===t.dataset.t?"block":"none");});
+["fo","ev"].forEach(v=>document.getElementById("v-"+v).style.display=v===t.dataset.t?"block":"none");});
 show();
 </script></body></html>
