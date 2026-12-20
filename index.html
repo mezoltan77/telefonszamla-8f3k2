@@ -9,7 +9,8 @@ body{font-family:system-ui,sans-serif;margin:16px;background:#0b1020;color:#e8ec
 .sel button{padding:8px 12px;border-radius:8px;border:1px solid #334;background:#243155;color:#e8ecf5;font-size:16px;cursor:pointer}
 select{padding:8px;border-radius:8px;background:#243155;color:#e8ecf5;border:1px solid #334;font-size:15px}
 .card{background:#243155;border:1px solid #334;border-radius:12px;padding:16px}
-.cim{font-size:20px;font-weight:700}.szamla{color:#9aa7c2;font-size:13px;margin-bottom:10px}
+.cim{font-size:20px;font-weight:700;text-align:center}.szamla{color:#9aa7c2;font-size:13px;margin-bottom:10px;text-align:center}
+.sep{border-top:2px dashed #9aa7c2;margin:14px 0 4px}
 .head{color:#9aa7c2;font-size:12px;font-weight:600;margin:10px 0 2px}
 .row{display:flex;justify-content:space-between;padding:4px 0;font-size:16px}
 .sum{border-top:1px solid #334;margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;font-size:16px}
@@ -29,12 +30,16 @@ th:first-child,td:first-child{text-align:left}
 <select id="evsel" style="flex:1"></select>
 <select id="hosel" style="flex:2"></select>
 <button id="next">›</button></div>
-<div class="card"><div class="cim" id="cim"></div><div class="szamla" id="szamla"></div>
-<div id="sorok"></div>
-<div class="sum"><span>Andrásék összesen</span><b id="atotal"></b></div>
-<div class="sum" style="border:0;margin-top:2px;padding-top:2px"><span>Befizetés ebben a hónapban</span><b id="pay"></b></div>
-<div class="sum" style="border:0;margin-top:2px;padding-top:2px"><span>Egyenleg (hó végén)</span><b id="bal"></b></div>
+<div class="card"><div class="cim" id="cim"></div>
+<div class="sep"></div><div class="head">A számla egésze</div>
+<div class="szamla" id="szamla" style="text-align:left"></div>
+<div id="sajat"></div>
 <div class="sum" id="duerow" style="display:none"><span id="duelabel"></span><span id="duestate" style="flex:1;text-align:right;align-self:center"></span></div>
+<div class="sep"></div><div class="head">Gazsajka</div>
+<div id="gazsajka"></div>
+<div class="sum"><span>Gazsajka összesen</span><b id="atotal"></b></div>
+<div class="sum" style="border:0;margin-top:2px;padding-top:2px"><span>Befizetés ebben a hónapban</span><b id="pay"></b></div>
+<div class="sum" style="border:0;margin-top:2px;padding-top:2px"><span>Gazsajka egyenlege (hó végén)</span><b id="bal"></b></div>
 </div></div>
 <div id="v-ev" style="display:none"><h2 id="evcim" style="font-size:18px"></h2><div class="wrap"><table id="evtab"></table></div>
 <p style="color:#9aa7c2;font-size:13px">Pozitív egyenleg = túlfizetés. Az év a hónap nézetben választható.</p></div>
@@ -52,11 +57,12 @@ function show(){const d=Y[ev][i];hosel.value=i;
 document.getElementById("cim").textContent=ev+". "+d[0];
 document.getElementById("szamla").textContent="Számlaszám: "+d[1];
 const row=k=>'<div class="row"><span>'+L[k]+'</span><span>'+f1(d[2+k])+'</span></div>';
-document.getElementById("sorok").innerHTML='<div class="head">Saját</div>'+row(0)+row(1)+'<div class="head">Andrásék</div>'+row(2)+row(3)+row(4)+row(5);
+document.getElementById("sajat").innerHTML='<div class="head">Saját</div>'+row(0)+row(1);
+document.getElementById("gazsajka").innerHTML=row(2)+row(3)+row(4)+row(5);
 document.getElementById("atotal").textContent=f1(d[8]);
 document.getElementById("pay").textContent=f(d[9]);
 const b=document.getElementById("bal");b.textContent=f(d[10]);b.className=d[10]>=0?"pos":"neg";
-document.getElementById("evtab").innerHTML="<tr>"+["Hónap",...L,"András össz.","Befizetés","Egyenleg"].map(h=>"<th>"+h+"</th>").join("")+"</tr>"+
+document.getElementById("evtab").innerHTML="<tr>"+["Hónap",...L,"Gazsajka össz.","Befizetés","Gazsajka egyenlege"].map(h=>"<th>"+h+"</th>").join("")+"</tr>"+
 Y[ev].map(d=>"<tr><td>"+d[0]+"</td>"+d.slice(2,8).map(v=>"<td>"+(v===null?"–":v.toLocaleString("hu-HU",{minimumFractionDigits:1,maximumFractionDigits:1}))+"</td>").join("")+"<td><b>"+d[8].toLocaleString("hu-HU")+"</b></td><td>"+d[9].toLocaleString("hu-HU")+"</td><td class='"+(d[10]>=0?"pos":"neg")+"'>"+d[10].toLocaleString("hu-HU")+"</td></tr>").join("");
 const due=DUE[ev+"-"+i];const dr=document.getElementById("duerow");
 if(due){dr.style.display="flex";document.getElementById("duelabel").innerHTML="Fizetési határidő:<br>"+due.date;
@@ -85,4 +91,4 @@ evsel.value=ev;months();show();
 4. A Főképernyőn megjelenik a „Telefonszámla” ikon.
 </div>
 <script>document.getElementById("shortcutBtn").onclick=()=>{const h=document.getElementById("shortcutHelp");h.style.display=h.style.display==="none"?"block":"none"};</script>
-<p style="text-align:center;color:#9aa7c2;font-size:12px;margin-top:14px">Telefonszámla v6</p></body></html>
+<p style="text-align:center;color:#9aa7c2;font-size:12px;margin-top:14px">Telefonszámla v7</p></body></html>
