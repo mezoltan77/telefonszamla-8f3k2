@@ -4,20 +4,20 @@
 body{font-family:system-ui,sans-serif;margin:16px;background:#0b1020;color:#e8ecf5;max-width:760px}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
 .tab{flex:1;padding:10px;border-radius:8px;border:1px solid #334;background:#243155;color:#e8ecf5;font-size:15px;cursor:pointer}
-.tab.on{background:#3b6fe0;color:#fff;font-weight:600}
+.tab.on{background:#3b82f6;color:#fff;font-weight:600}
 .sel{display:flex;gap:6px;align-items:center;margin-bottom:12px}
 .sel button{padding:8px 12px;border-radius:8px;border:1px solid #334;background:#243155;color:#e8ecf5;font-size:16px;cursor:pointer}
 select{padding:8px;border-radius:8px;background:#243155;color:#e8ecf5;border:1px solid #334;font-size:15px}
 .card{background:#243155;border:1px solid #334;border-radius:12px;padding:16px}
-.cim{font-size:20px;font-weight:700}.szamla{color:#9aa7c7;font-size:13px;margin-bottom:10px}
-.head{color:#9aa7c7;font-size:12px;font-weight:600;margin:10px 0 2px}
+.cim{font-size:20px;font-weight:700}.szamla{color:#9aa7c2;font-size:13px;margin-bottom:10px}
+.head{color:#9aa7c2;font-size:12px;font-weight:600;margin:10px 0 2px}
 .row{display:flex;justify-content:space-between;padding:4px 0;font-size:16px}
 .sum{border-top:1px solid #334;margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;font-size:16px}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{border:1px solid #334;padding:6px;text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 .wrap{overflow-x:auto}
-.neg{color:#fb923c}.pos{color:#7bd88a}
+.neg{color:#fb923c}.pos{color:#22c55e}.unpaid{color:#fb923c;font-weight:700}.paid{color:#22c55e;font-weight:700}
 </style></head><body>
 <h1 style="font-size:24px">Telefonszámla</h1>
 <div class="tabs">
@@ -34,11 +34,13 @@ th:first-child,td:first-child{text-align:left}
 <div class="sum"><span>Andrásék összesen</span><b id="atotal"></b></div>
 <div class="sum" style="border:0;margin-top:2px;padding-top:2px"><span>Befizetés ebben a hónapban</span><b id="pay"></b></div>
 <div class="sum" style="border:0;margin-top:2px;padding-top:2px"><span>Egyenleg (hó végén)</span><b id="bal"></b></div>
+<div class="sum" id="duerow" style="display:none"><span id="duelabel"></span><span id="duestate"></span></div>
 </div></div>
 <div id="v-ev" style="display:none"><h2 id="evcim" style="font-size:18px"></h2><div class="wrap"><table id="evtab"></table></div>
-<p style="color:#9aa7c7;font-size:13px">Pozitív egyenleg = túlfizetés. Az év a hónap nézetben választható.</p></div>
+<p style="color:#9aa7c2;font-size:13px">Pozitív egyenleg = túlfizetés. Az év a hónap nézetben választható.</p></div>
 <script>
 const Y={"2024": [["január", "30057276036", 3490.0, null, 3528.1, 3642.4, null, 2285.0, 9455.5, 30000, 23351], ["február", "30059743631", 3490.0, null, 4526.4, 3642.4, null, 2285.0, 10453.8, 0, 12897], ["március", "30061341003", 4597.9, null, 4597.9, 6001.5, null, 3001.9, 11264, 0, 1633], ["április", "30064317779", 4255.0, null, 4255.0, 5164.3, null, 2780.0, 12199.3, 50000, 39434], ["május", "30066313927", 4255.0, null, 4255.0, 4407.4, null, 2980.0, 11642.4, 0, 27792], ["június", "30068453099", 4255.0, 7970.1, 4331.2, 4633.6, null, 3526.1, 12490.9, 0, 15301], ["július", "30070106092", 4255.0, 4255.0, 4255.0, 4825.4, null, 2799.1, 11879.5, 40000, 43421], ["augusztus", "30072379938", 4255.0, 4293.1, 4255.0, 4762.8, null, 2799.1, 11816.8, 0, 31605], ["szeptember", "30074586579", 4255.0, 4255.0, 4274.1, 4871.0, null, 2780.0, 11925.0, 0, 19680], ["október", "30076315440", 5745.0, 4274.1, 4274.1, 4502.6, 5815.2, 2780.0, 17371.9, 0, 2308], ["november", "30078462493", 4255.0, 4255.0, 4293.1, 4369.3, 4407.4, 2780.0, 15849.8, 0, -13542], ["december", "30080317202", 4255.0, 4255.0, 4500.2, 5219.1, 4255.0, 2780.0, 16754.3, 50000, 19704]], "2025": [["január", "30081827275", 4255.0, 4274.1, 8468.2, 4331.2, 4255.0, 2780.0, 19834.5, 0, -131], ["február", "30083324288", 4255.0, 4255.0, 5739.1, 4521.7, 4255.0, 2899.1, 17414.8, 35000, 17455], ["március", "30085327061", 4255.0, 4274.1, 4255.0, 4502.6, 4255.0, 2780.0, 15792.6, 0, 1662], ["április", "30088291427", 4255.0, 4255.0, 4255.0, 4426.4, 4255.0, 3080.0, 16016.5, 0, -14354], ["május", "30090574086", 4255.0, 4274.1, 4293.1, 4426.4, 4255.0, 2799.1, 15773.6, 0, -30128], ["június", "30092592320", 4255.0, 4255.0, 4255.0, 5127.2, 4255.0, 2880.0, 16517.2, 60000, 13355], ["július", "30095241398", 4255.0, 4255.0, 4255.0, 4312.1, 4255.0, 2949.1, 15771.2, 20000, 17584], ["augusztus", "30097028544", 4255.0, 4255.0, 4255.0, 4619.0, 4255.0, 2780.0, 15909.0, 20000, 21675], ["szeptember", "30098911443", 4255.0, 4255.0, 4274.1, 4388.4, 4255.0, 2875.2, 15792.7, 0, 5882], ["október", "30100947516", 4274.1, 4255.0, 4274.1, 4426.4, 4274.1, 2799.1, 15773.6, 20000, 10108], ["november", "30103200685", 4255.0, 4255.0, 4255.0, 4407.4, 4255.0, 2856.2, 15773.6, 25000, 19334], ["december", "30105340650", 4255.0, 4255.0, 4274.1, 4559.8, 4255.0, 2818.1, 15907.0, 0, 3427]], "2026": [["január", "30107323316", 4255.0, 4255.0, 4255.0, 4838.6, 4255.0, 3018.1, 16366.7, 40000, 27060], ["február", "30109073435", 4255.0, 4255.0, 4255.0, 4671.7, 4274.1, 2780.0, 15980.8, 0, 11080], ["március", "30110641270", 4255.0, 4255.0, 4255.0, 4954.8, 4255.0, 2780.0, 16244.8, 0, -5165], ["április", "30112344872", 4255.0, 4274.1, 4312.1, 4559.8, 4331.2, 3032.4, 16235.5, 45000, 23599], ["május", "30115611370", 4255.0, 4255.0, 4293.1, 4464.6, 4331.2, 2975.2, 16064.1, 0, 7535], ["június", "30117767037", 4255.0, 4255.0, 4280.3, 5059.6, 4255.0, 3527.7, 17122.5, 0, -9587], ["július", "30119984870", 4255.0, 4255.0, 4274.1, 4521.7, 4255.0, 2818.1, 15868.9, 45000, 19544], ["augusztus", "30121554480", 5745.0, 4274.1, 4255.0, 8016.8, 4405.0, 2837.2, 19514.0, 0, 30], ["szeptember", "30123491968", 4517.6, 4536.6, 4574.7, 5473.3, 4517.6, 3171.8, 17737.5, 0, -17708], ["október", "30126270069", 4440.0, 4440.0, 4440.0, 5763.5, 4440.0, 2971.2, 17614.7, 0, -35322], ["november", "30128637728", 4440.0, 4440.0, 4806.7, 5710.5, 4440.0, 3085.5, 18042.7, 100000, 46635], ["december", "30130263291", 4440.0, 7030.0, 4445.1, 4554.3, 4440.0, 3066.4, 16505.8, 0, 30129]]};
+const DUE={"2026-11":{date:"2026. december 28.",paid:false}};
 const L=["+36 70 .....870","+36 70 .....781","+36 70 .....872","+36 70 .....873","+36 70 .....021","+36 70 .....930"];
 const f=n=>n===null?"–":n.toLocaleString("hu-HU")+" Ft";
 const f1=n=>n===null?"–":n.toLocaleString("hu-HU",{minimumFractionDigits:1,maximumFractionDigits:1})+" Ft";
@@ -56,6 +58,10 @@ document.getElementById("pay").textContent=f(d[9]);
 const b=document.getElementById("bal");b.textContent=f(d[10]);b.className=d[10]>=0?"pos":"neg";
 document.getElementById("evtab").innerHTML="<tr>"+["Hónap",...L,"András össz.","Befizetés","Egyenleg"].map(h=>"<th>"+h+"</th>").join("")+"</tr>"+
 Y[ev].map(d=>"<tr><td>"+d[0]+"</td>"+d.slice(2,8).map(v=>"<td>"+(v===null?"–":v.toLocaleString("hu-HU",{minimumFractionDigits:1,maximumFractionDigits:1}))+"</td>").join("")+"<td><b>"+d[8].toLocaleString("hu-HU")+"</b></td><td>"+d[9].toLocaleString("hu-HU")+"</td><td class='"+(d[10]>=0?"pos":"neg")+"'>"+d[10].toLocaleString("hu-HU")+"</td></tr>").join("");
+const due=DUE[ev+"-"+i];const dr=document.getElementById("duerow");
+if(due){dr.style.display="flex";document.getElementById("duelabel").textContent="Fizetési határidő: "+due.date;
+const ds=document.getElementById("duestate");ds.textContent=due.paid?"Fizetve":"Nincs befizetve";ds.className=due.paid?"paid":"unpaid";}
+else dr.style.display="none";
 document.getElementById("evcim").textContent=ev+" – éves összesítő";}
 evsel.onchange=()=>{ev=evsel.value;months();show()};
 hosel.onchange=()=>{i=+hosel.value;show()};
@@ -79,4 +85,4 @@ evsel.value=ev;months();show();
 4. A Főképernyőn megjelenik a „Telefonszámla” ikon.
 </div>
 <script>document.getElementById("shortcutBtn").onclick=()=>{const h=document.getElementById("shortcutHelp");h.style.display=h.style.display==="none"?"block":"none"};</script>
-</body></html>
+<p style="text-align:center;color:#9aa7c2;font-size:12px;margin-top:14px">Telefonszámla v1</p></body></html>
