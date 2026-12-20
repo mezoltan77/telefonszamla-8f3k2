@@ -34,7 +34,7 @@ th:first-child,td:first-child{text-align:left}
 <div class="sum"><span>Andrásék összesen</span><b id="atotal"></b></div>
 <div class="sum" style="border:0;margin-top:2px;padding-top:2px"><span>Befizetés ebben a hónapban</span><b id="pay"></b></div>
 <div class="sum" style="border:0;margin-top:2px;padding-top:2px"><span>Egyenleg (hó végén)</span><b id="bal"></b></div>
-<div class="sum" id="duerow" style="display:none"><span id="duelabel"></span><span id="duestate"></span></div>
+<div class="sum" id="duerow" style="display:none"><span id="duelabel"></span><span id="duestate" style="flex:1;text-align:center"></span></div>
 </div></div>
 <div id="v-ev" style="display:none"><h2 id="evcim" style="font-size:18px"></h2><div class="wrap"><table id="evtab"></table></div>
 <p style="color:#9aa7c2;font-size:13px">Pozitív egyenleg = túlfizetés. Az év a hónap nézetben választható.</p></div>
@@ -85,4 +85,4 @@ evsel.value=ev;months();show();
 4. A Főképernyőn megjelenik a „Telefonszámla” ikon.
 </div>
 <script>document.getElementById("shortcutBtn").onclick=()=>{const h=document.getElementById("shortcutHelp");h.style.display=h.style.display==="none"?"block":"none"};</script>
-<p style="text-align:center;color:#9aa7c2;font-size:12px;margin-top:14px">Telefonszámla v1</p></body></html>
+<p style="text-align:center;color:#9aa7c2;font-size:12px;margin-top:14px">Telefonszámla v2</p></body></html>
