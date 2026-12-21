@@ -61,7 +61,7 @@ const row=k=>'<div class="row"><span>'+L[k]+'</span><span>'+f1(d[2+k])+'</span><
 document.getElementById("sajat").innerHTML='<div class="head">Saját</div>'+row(0)+row(1);
 document.getElementById("gazsajka").innerHTML=row(2)+row(3)+row(4)+row(5);
 document.getElementById("atotal").textContent=f1(d[8]);
-document.getElementById("pay").textContent=f(d[9]);document.getElementById("paylabel").textContent=d[9]&&PAYDATES[ev+"-"+i]?Befizetés: "+PAYDATES[ev+"-"+i]:"Befizetés";
+document.getElementById("pay").textContent=f(d[9]);document.getElementById("paylabel").textContent=d[9]&&PAYDATES[ev+"-"+i]?"Befizetés: "+PAYDATES[ev+"-"+i]:"Befizetés";
 const b=document.getElementById("bal");b.textContent=f(d[10]);b.className=d[10]>=0?"pos":"neg";
 document.getElementById("evtab").innerHTML="<tr>"+["Hónap",...L,"András össz.","Befizetés","András egyenlege"].map(h=>"<th>"+h+"</th>").join("")+"</tr>"+
 Y[ev].map(d=>"<tr><td>"+d[0]+"</td>"+d.slice(2,8).map(v=>"<td>"+(v===null?"–":v.toLocaleString("hu-HU",{minimumFractionDigits:1,maximumFractionDigits:1}))+"</td>").join("")+"<td><b>"+d[8].toLocaleString("hu-HU")+"</b></td><td>"+d[9].toLocaleString("hu-HU")+"</td><td class='"+(d[10]>=0?"pos":"neg")+"'>"+d[10].toLocaleString("hu-HU")+"</td></tr>").join("");
@@ -92,4 +92,4 @@ evsel.value=ev;months();show();
 4. A Főképernyőn megjelenik a „Telefonszámla” ikon.
 </div>
 <script>document.getElementById("shortcutBtn").onclick=()=>{const h=document.getElementById("shortcutHelp");h.style.display=h.style.display==="none"?"block":"none"};</script>
-<p style="text-align:center;color:#9aa7c2;font-size:12px;margin-top:14px">Telefonszámla v12</p></body></html>
+<p style="text-align:center;color:#9aa7c2;font-size:12px;margin-top:14px">Telefonszámla v13</p></body></html>
